@@ -184,8 +184,17 @@
         @keyframes blogShine { 0% { left: -120%; } 45%,100% { left: 140%; } }
 
         .nav-right { display: flex; align-items: center; gap: 18px; }
-        .status-indicator { display: flex; align-items: center; gap: 8px; cursor: pointer; background: rgba(255,255,255,0.05); padding: 5px 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); font-size: 0.85rem; font-weight: 600; transition: all .3s; }
-        .status-indicator:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+        .nav-status-group { display: flex; align-items: center; background: var(--card-bg); border: 1px solid var(--surface-border); border-radius: 24px; }
+        .nav-status-group::before { content: ""; height: 18px; width: 1px; background: var(--surface-border); }
+        .nav-status-link, .status-indicator {
+            display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+            min-width: 40px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 22px;
+            background: transparent; color: var(--text-main); text-decoration: none; cursor: pointer;
+            font: inherit; font-weight: 600; font-size: .85rem; white-space: nowrap; transition: background .2s;
+        }
+        .nav-status-link { order: -1; }
+        .nav-status-link svg { color: var(--accent); }
+        .nav-status-link:hover, .status-indicator:hover { background: var(--card-hover); }
         .status-dot { width: 10px; height: 10px; border-radius: 50%; transition: .3s; flex-shrink: 0; }
         .status-dot.checking { background-color: #ffcc00; animation: blink 1s infinite; }
         .status-dot.ok { background-color: var(--accent-admin); box-shadow: 0 0 10px rgba(52,199,89,0.5); }
@@ -356,10 +365,21 @@
         .m-btn.m-danger { background: rgba(255,59,48,0.15); color: var(--accent-danger); border-color: rgba(255,59,48,0.3); }
         .m-btn.m-danger:hover { background: rgba(255,59,48,0.25); transform: translateY(-2px); }
 
-        @media (max-width: 640px) {
+        @media (max-width: 1320px) {
             .status-text { display: none; }
-            .nav-logo span { display: none; }
+        }
+        @media (max-width: 1160px) {
             .nav-clock { display: none; }
+            .nav-left, .nav-right { gap: 12px; }
+        }
+        @media (max-width: 1080px) {
+            #view-as-text { display: none; }
+            #simulate-dropbtn { gap: 0; }
+        }
+        @media (max-width: 920px) {
+            .nav-logo { display: none; }
+        }
+        @media (max-width: 680px) {
             .unlock-btn { bottom: 20px; right: 20px; width: 48px; height: 48px; }
             .badge-group { max-width: 130px; gap: 3px; }
             .badge { font-size: .6rem; padding: 3px 6px; }
@@ -370,6 +390,15 @@
             .nav-blog { padding: 6px 12px; font-size: 0.82rem; gap: 5px; }
             .nav-blog .nav-blog-dot { display: none; }
             .modal-content { padding: 28px 22px; }
+        }
+        @media (max-width: 610px) {
+            .nav-left { gap: 8px; }
+            .nav-apps .nav-apps-icon, .nav-blog i { display: none; }
+            #simulate-dropdown-list { left: -65px; }
+        }
+        @media (max-width: 540px) {
+            .nav-status-link span { display: none; }
+            .nav-status-link { padding: 0; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -427,8 +456,8 @@
                 <i class="fas fa-feather-pointed"></i><span>Blog</span><span class="nav-blog-dot" aria-hidden="true"></span>
             </a>
             <div class="dropdown" id="admin-simulate-dropdown" style="display: none;">
-                <div class="menu-link dropbtn" id="simulate-dropbtn" style="color: var(--accent-admin); font-weight: bold;" aria-haspopup="true" aria-expanded="false">
-                    <i class="fas fa-eye" style="margin-right: 4px;"></i> <span id="view-as-text">View As: ADMIN</span> <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left:4px; margin-top: 2px;"></i>
+                <div class="menu-link dropbtn" id="simulate-dropbtn" style="color: var(--accent-admin); font-weight: bold;" aria-haspopup="true" aria-expanded="false" aria-labelledby="view-as-text">
+                    <i class="fas fa-eye" aria-hidden="true"></i> <span id="view-as-text">View As: ADMIN</span> <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left:4px; margin-top: 2px;"></i>
                 </div>
                 <div class="dropdown-content" id="simulate-dropdown-list" role="menu"></div>
             </div>
@@ -436,9 +465,15 @@
         </div>
         <div class="nav-right">
             <button type="button" id="settings-btn" class="settings-button" aria-label="ตั้งค่าเว็บไซต์" aria-haspopup="dialog"><i class="fas fa-gear" aria-hidden="true"></i></button>
-            <div class="status-indicator" id="status-btn" role="button" aria-label="System status">
-                <div class="status-dot checking" id="nav-status-dot" aria-hidden="true"></div>
-                <div class="status-text" id="nav-status-text">Checking...</div>
+            <div class="nav-status-group">
+                <a class="nav-status-link" href="https://status.koomean.com/" target="_blank" rel="noopener noreferrer" aria-label="Status Check" title="Status Check">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>
+                    <span>Status Check</span>
+                </a>
+                <button type="button" class="status-indicator" id="status-btn" aria-label="System status" title="System status" aria-haspopup="dialog">
+                    <span class="status-dot checking" id="nav-status-dot" aria-hidden="true"></span>
+                    <span class="status-text" id="nav-status-text">Checking...</span>
+                </button>
             </div>
             <div class="nav-clock" id="nav-clock" aria-live="polite">00:00</div>
             <div class="nav-user-container" id="profile-btn" role="button" aria-label="User profile">

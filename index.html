@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Koo Mean SITE V.2</title>
     <link rel="preconnect" href="https://koomean-proxy.meanchannel52.workers.dev" crossorigin>
-    <link rel="stylesheet" href="assets/site-4d6cf259f3d8.css">
+    <link rel="stylesheet" href="assets/site-216848bd6c8f.css">
     <script src="assets/theme-3e252e8bd36d.js"></script>
     <script src="assets/preferences-c11ea71d689a.js"></script>
     <script src="assets/maintenance-d63d03947bc0.js" defer></script>
@@ -49,8 +49,8 @@
                 <i class="fas fa-feather-pointed"></i><span>Blog</span><span class="nav-blog-dot" aria-hidden="true"></span>
             </a>
             <div class="dropdown" id="admin-simulate-dropdown" style="display: none;">
-                <div class="menu-link dropbtn" id="simulate-dropbtn" style="color: var(--accent-admin); font-weight: bold;" aria-haspopup="true" aria-expanded="false">
-                    <i class="fas fa-eye" style="margin-right: 4px;"></i> <span id="view-as-text">View As: ADMIN</span> <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left:4px; margin-top: 2px;"></i>
+                <div class="menu-link dropbtn" id="simulate-dropbtn" style="color: var(--accent-admin); font-weight: bold;" aria-haspopup="true" aria-expanded="false" aria-labelledby="view-as-text">
+                    <i class="fas fa-eye" aria-hidden="true"></i> <span id="view-as-text">View As: ADMIN</span> <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left:4px; margin-top: 2px;"></i>
                 </div>
                 <div class="dropdown-content" id="simulate-dropdown-list" role="menu"></div>
             </div>
@@ -58,9 +58,15 @@
         </div>
         <div class="nav-right">
             <button type="button" id="settings-btn" class="settings-button" aria-label="ตั้งค่าเว็บไซต์" aria-haspopup="dialog"><i class="fas fa-gear" aria-hidden="true"></i></button>
-            <div class="status-indicator" id="status-btn" role="button" aria-label="System status">
-                <div class="status-dot checking" id="nav-status-dot" aria-hidden="true"></div>
-                <div class="status-text" id="nav-status-text">Checking...</div>
+            <div class="nav-status-group">
+                <a class="nav-status-link" href="https://status.koomean.com/" target="_blank" rel="noopener noreferrer" aria-label="Status Check" title="Status Check">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>
+                    <span>Status Check</span>
+                </a>
+                <button type="button" class="status-indicator" id="status-btn" aria-label="System status" title="System status" aria-haspopup="dialog">
+                    <span class="status-dot checking" id="nav-status-dot" aria-hidden="true"></span>
+                    <span class="status-text" id="nav-status-text">Checking...</span>
+                </button>
             </div>
             <div class="nav-clock" id="nav-clock" aria-live="polite">00:00</div>
             <div class="nav-user-container" id="profile-btn" role="button" aria-label="User profile">
